@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Furniture</title>
+
+
+<style>
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        background:#F8F4EE;
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        padding:40px;
+    }
+
+    .card{
+        width:100%;
+        max-width:650px;
+        background:white;
+        padding:50px;
+        border-radius:30px;
+        text-align:center;
+
+        box-shadow:
+        0 15px 40px rgba(0,0,0,.08);
+    }
+
+    .subtitle{
+        color:#B08968;
+        text-transform:uppercase;
+        letter-spacing:2px;
+        font-size:13px;
+        margin-bottom:10px;
+    }
+
+    .title{
+        font-size:40px;
+        color:#2D1B14;
+        margin-bottom:20px;
+    }
+
+    .message{
+        color:#6B5B52;
+        font-size:18px;
+        line-height:1.8;
+        margin-bottom:35px;
+    }
+
+    .furniture-name{
+        color:#5E3023;
+        font-weight:bold;
+    }
+
+    .buttons{
+        display:flex;
+        justify-content:center;
+        gap:15px;
+    }
+
+    .btn{
+        text-decoration:none;
+        padding:15px 25px;
+        border:none;
+        border-radius:12px;
+        cursor:pointer;
+        font-size:15px;
+        font-weight:bold;
+        transition:.3s;
+    }
+
+    .delete{
+        background:#7F5539;
+        color:white;
+    }
+
+    .delete:hover{
+        background:#5E3023;
+    }
+
+    .cancel{
+        background:#E8DDD1;
+        color:#2D1B14;
+    }
+
+    .cancel:hover{
+        background:#DCCFC2;
+    }
+
+</style>
+
+
+</head>
+<body>
+
+<div class="card">
+
+
+<div class="subtitle">
+    Premium Collection
+</div>
+
+<h1 class="title">
+    Delete Furniture
+</h1>
+
+<p class="message">
+    Are you sure you want to remove
+    <span class="furniture-name">
+        {{ furniture.name }}
+    </span>
+    from your collection?
+</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <div class="buttons">
+
+        <button
+            type="submit"
+            class="btn delete"
+        >
+            Delete Furniture
+        </button>
+
+        <a
+            href="{% url 'furniture-detail' furniture.pk %}"
+            class="btn cancel"
+        >
+            Cancel
+        </a>
+
+    </div>
+
+</form>
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ furniture.name }}</title>
+
+
+<style>
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        background:#F8F4EE;
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        padding:40px;
+    }
+
+    .card{
+        width:100%;
+        max-width:1200px;
+        background:white;
+        border-radius:30px;
+        overflow:hidden;
+
+        display:grid;
+        grid-template-columns:1fr 1fr;
+
+        box-shadow:
+        0 15px 40px rgba(0,0,0,.08);
+    }
+
+    .image img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+    }
+
+    .content{
+        padding:50px;
+    }
+
+    .category{
+        color:#B08968;
+        text-transform:uppercase;
+        letter-spacing:2px;
+        font-size:13px;
+        margin-bottom:15px;
+    }
+
+    .title{
+        font-size:48px;
+        color:#2D1B14;
+        margin-bottom:20px;
+    }
+
+    .info{
+        color:#6B5B52;
+        font-size:18px;
+        margin-bottom:15px;
+    }
+
+    .price{
+        font-size:38px;
+        font-weight:bold;
+        color:#5E3023;
+        margin-top:25px;
+        margin-bottom:35px;
+    }
+
+    .dates{
+        margin-top:25px;
+        color:#9B8B82;
+        font-size:14px;
+        line-height:1.8;
+    }
+
+    .buttons{
+        display:flex;
+        gap:15px;
+        margin-top:35px;
+    }
+
+    .btn{
+        text-decoration:none;
+        padding:14px 24px;
+        border-radius:12px;
+        font-weight:bold;
+        transition:.3s;
+    }
+
+    .update{
+        background:#7F5539;
+        color:white;
+    }
+
+    .update:hover{
+        background:#5E3023;
+    }
+
+    .delete{
+        background:#C97C5D;
+        color:white;
+    }
+
+    .delete:hover{
+        background:#B96D4F;
+    }
+
+    .back{
+        background:#E8DDD1;
+        color:#2D1B14;
+    }
+
+    .back:hover{
+        background:#DCCFC2;
+    }
+
+    @media(max-width:900px){
+
+        .card{
+            grid-template-columns:1fr;
+        }
+
+        .title{
+            font-size:36px;
+        }
+
+    }
+
+</style>
+
+
+</head>
+<body>
+
+<div class="card">
+
+
+<div class="image">
+
+    <img
+        src="{{ furniture.photo.url }}"
+        alt="{{ furniture.name }}"
+    >
+
+</div>
+
+<div class="content">
+
+    <div class="category">
+        Premium Furniture
+    </div>
+
+    <h1 class="title">
+        {{ furniture.name }}
+    </h1>
+
+    <div class="info">
+        <strong>Material:</strong>
+        {{ furniture.material }}
+    </div>
+
+    <div class="info">
+        <strong>Color:</strong>
+        {{ furniture.color }}
+    </div>
+
+    <div class="price">
+        ${{ furniture.price }}
+    </div>
+
+    <div class="dates">
+
+        Created:
+        {{ furniture.created_at }}
+
+        <br>
+
+        Updated:
+        {{ furniture.updated_at }}
+
+    </div>
+
+    <div class="buttons">
+
+        <a
+            href="{% url 'furniture-update' furniture.pk %}"
+            class="btn update"
+        >
+            Update
+        </a>
+
+        <a
+            href="{% url 'furniture-delete' furniture.pk %}"
+            class="btn delete"
+        >
+            Delete
+        </a>
+
+        <a
+            href="{% url 'furniture-list' %}"
+            class="btn back"
+        >
+            Back
+        </a>
+
+    </div>
+
+</div>
+
+
+</div>
+
+</body>
+</html>

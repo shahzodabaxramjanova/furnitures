@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Furniture</title>
+
+
+<style>
+
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        background:#F8F4EE;
+        min-height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        padding:40px;
+    }
+
+    .card{
+        width:100%;
+        max-width:750px;
+        background:white;
+        padding:45px;
+        border-radius:30px;
+
+        box-shadow:
+        0 15px 40px rgba(0,0,0,.08);
+    }
+
+    .subtitle{
+        color:#B08968;
+        text-transform:uppercase;
+        letter-spacing:2px;
+        text-align:center;
+        margin-bottom:10px;
+        font-size:13px;
+    }
+
+    .title{
+        text-align:center;
+        color:#2D1B14;
+        font-size:42px;
+        margin-bottom:35px;
+    }
+
+    form p{
+        margin-bottom:18px;
+    }
+
+    label{
+        display:block;
+        margin-bottom:8px;
+        color:#5E3023;
+        font-weight:600;
+    }
+
+    input,
+    select,
+    textarea{
+        width:100%;
+        padding:15px;
+        border:1px solid #E8DDD1;
+        border-radius:12px;
+        background:#F8F4EE;
+        font-size:15px;
+        outline:none;
+        transition:.3s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus{
+        border-color:#B08968;
+    }
+
+    input[type="file"]{
+        background:white;
+    }
+
+    .buttons{
+        display:flex;
+        gap:15px;
+        margin-top:25px;
+    }
+
+    .btn{
+        flex:1;
+        text-align:center;
+        text-decoration:none;
+        padding:15px;
+        border:none;
+        border-radius:12px;
+        cursor:pointer;
+        font-size:15px;
+        font-weight:bold;
+        transition:.3s;
+    }
+
+    .save{
+        background:#7F5539;
+        color:white;
+    }
+
+    .save:hover{
+        background:#5E3023;
+    }
+
+    .back{
+        background:#E8DDD1;
+        color:#2D1B14;
+    }
+
+    .back:hover{
+        background:#DCCFC2;
+    }
+
+</style>
+
+
+</head>
+<body>
+
+<div class="card">
+
+
+<div class="subtitle">
+    Premium Collection
+</div>
+
+<h1 class="title">
+    Add Furniture
+</h1>
+
+<form method="POST" enctype="multipart/form-data">
+
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <div class="buttons">
+
+        <button type="submit" class="btn save">
+            Save Furniture
+        </button>
+
+        <a
+            href="{% url 'furniture-list' %}"
+            class="btn back"
+        >
+            Back
+        </a>
+
+    </div>
+
+</form>
+
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:#F8F4EE;
+            padding:40px;
+        }
+
+        .card{
+            width:100%;
+            max-width:650px;
+            background:white;
+            padding:50px;
+            border-radius:28px;
+            box-shadow:0 15px 40px rgba(0,0,0,.08);
+        }
+
+        h1{
+            text-align:center;
+            color:#4B352A;
+            margin-bottom:10px;
+            font-size:38px;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#B08968;
+            margin-bottom:35px;
+        }
+
+        form p{
+            margin-bottom:18px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            color:#4B352A;
+            font-weight:600;
+        }
+
+        input{
+            width:100%;
+            padding:14px;
+            border:1px solid #E6D8CB;
+            border-radius:12px;
+            outline:none;
+            transition:.3s;
+            font-size:15px;
+        }
+
+        input:focus{
+            border-color:#B08968;
+        }
+
+        .helptext{
+            display:none;
+        }
+
+        ul{
+            display:none;
+        }
+
+        button{
+            width:100%;
+            border:none;
+            padding:15px;
+            border-radius:12px;
+            background:#B08968;
+            color:white;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:.3s;
+            margin-top:10px;
+        }
+
+        button:hover{
+            background:#8F6C55;
+        }
+
+        .home-link{
+            text-align:center;
+            margin-top:20px;
+        }
+
+        .home-link a{
+            text-decoration:none;
+            color:#B08968;
+            font-weight:600;
+        }
+
+        .home-link a:hover{
+            color:#8F6C55;
+        }
+
+    </style>
+
+</head>
+<body>
+
+    <div class="card">
+
+        <h1>Create Account</h1>
+
+        <p class="subtitle">
+            Join our premium furniture collection platform
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit">
+                Create Account
+            </button>
+
+        </form>
+
+        <div class="home-link">
+            <a href="{% url 'home' %}">← Back to Home</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
